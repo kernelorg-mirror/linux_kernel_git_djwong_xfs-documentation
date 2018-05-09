@@ -48,6 +48,8 @@ include::overview.asciidoc[]
 
 include::metadata_integrity.asciidoc[]
 
+include::self_describing_metadata.asciidoc[]
+
 include::delayed_logging.asciidoc[]
 
 include::reflink.asciidoc[]

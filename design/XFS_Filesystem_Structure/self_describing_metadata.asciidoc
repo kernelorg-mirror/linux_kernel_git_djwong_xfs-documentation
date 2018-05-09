@@ -1,6 +1,4 @@
 = XFS Self Describing Metadata
-Dave Chinner, <dchinner@redhat.com>
-v1.0, Feb 2014: Initial conversion to asciidoc
 
 == Introduction
 
