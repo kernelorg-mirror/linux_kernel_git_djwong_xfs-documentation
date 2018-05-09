@@ -180,6 +180,7 @@
 		<revdescription>
 			<simplelist>
 				<member>Incorporate Dave Chinner's log design document.</member>
+				<member>Incorporate Dave Chinner's self-describing metadata design document.</member>
 			</simplelist>
 		</revdescription>
 	</revision>
