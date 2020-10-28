@@ -30,6 +30,7 @@ of those inodes have been deallocated and may be reused by future features.
 | Project Quotas                                 | /quota/project
 | xref:Real-Time_Bitmap_Inode[Realtime Bitmap]   | /realtime/0.bitmap
 | xref:Real-Time_Summary_Inode[Realtime Summary] | /realtime/0.summary
+| xref:Real_time_Reverse_Mapping_Btree[Realtime Reverse Mapping B+tree] | /realtime/0.rmap
 |=====
 
 Metadata files are flagged by the +XFS_DIFLAG2_METADATA+ flag in the
