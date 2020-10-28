@@ -31,6 +31,7 @@ of those inodes have been deallocated and may be reused by future features.
 | xref:Real-Time_Bitmap_Inode[Realtime Bitmap]   | /realtime/0.bitmap
 | xref:Real-Time_Summary_Inode[Realtime Summary] | /realtime/0.summary
 | xref:Real_time_Reverse_Mapping_Btree[Realtime Reverse Mapping B+tree] | /realtime/0.rmap
+| xref:Real_time_Refcount_Btree[Realtime Reference Count+tree] | /realtime/0.refcount
 |=====
 
 Metadata files are flagged by the +XFS_DIFLAG2_METADATA+ flag in the
@@ -355,3 +356,5 @@ fast way to provide the same data as the two free space B+trees for regular
 files since the space is preallocated and metadata maintenance is minimal.
 
 include::rtrmapbt.asciidoc[]
+
+include::rtrefcountbt.asciidoc[]
