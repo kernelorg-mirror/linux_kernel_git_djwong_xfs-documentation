@@ -1,0 +1,148 @@
+[[Real_time_Refcount_Btree]]
+=== Real-Time Reference Count B+tree
+
+[NOTE]
+This data structure is under construction!  Details may change.
+
+If the reflink and real-time storage device features are enabled, the real-time
+device has its own reference count B+tree.
+
+As mentioned in the chapter about xref:Reflink_Deduplication[sharing data
+blocks], this data structure is necessary to track how many times each extent
+in the realtime volume has been mapped.  This is how the copy-on-write code
+determines what to do when a realtime file is written.
+
+This B+tree is only present if the +XFS_SB_FEAT_RO_COMPAT_REFLINK+ feature is
+enabled and a real time device is present.  The feature requires a version 5
+filesystem.
+
+The real-time reference count B+tree is rooted in an inode's data fork; the
+inode number can be found by resolving the path +/realtime/0.refcount+ in the
+metadata directory tree.  superblock.  The B+tree blocks themselves are stored
+in the regular filesystem.  The structures used for an inode's B+tree root are:
+
+[source, c]
+----
+struct xfs_rtrefcount_root {
+     __be16                     bb_level;
+     __be16                     bb_numrecs;
+};
+----
+
+* On disk, the B+tree node starts with the +xfs_rtrefcount_root+ header
+followed by an array of +xfs_rtrefcount_key+ values and then an array of
++xfs_rtrefcount_ptr_t+ values. The size of both arrays is specified by the
+header's +bb_numrecs+ value.
+
+* The root node in the inode can only contain up to 16 key/pointer
+pairs for a standard 512 byte inode before a new level of nodes is
+added between the root and the leaves.  +di_forkoff+ should always
+be zero, because there are no extended attributes.
+
+Each record in the real-time reference count B+tree has the following
+structure:
+
+[source, c]
+----
+struct xfs_rtrefcount_rec {
+     __be64                     rc_startblock;
+     __be64                     rc_blockcount;
+     __be32                     rc_refcount;
+};
+----
+
+*rc_startblock*::
+Real-time device block number of this record.  Note that reference count
+records are tracked in units of realtime blocks, not realtime extents.
+However, records must be aligned to the realtime extent size in accordance with
+the existing realtime extent handling strategy.  The high bit
+(+XFS_RTREFC_COW_START+) is set for all records referring to an extent that is
+being used to stage a copy on write operation.  This reduces recovery time
+during mount operations.  The reference count of these staging events must only
+be 1.
+
+*rc_blockcount*::
+The length of this extent, in real-time blocks.
+
+*rc_refcount*::
+Number of times this extent has been shared.
+
+The key has the following structure:
+
+[source, c]
+----
+struct xfs_rtrefcount_key {
+     __be64                     rc_startblock;
+};
+----
+
+* All block numbers are 64-bit real-time device block numbers, though the
+key should be aligned to the realtime extent size.
+
+* The +bb_magic+ value is ``RCNT'' (0x52434354).
+
+* The +xfs_btree_lblock+ header is used for intermediate B+tree node as well
+as the leaves.
+
+==== xfs_db rtrefcountbt Example
+
+This example shows a real-time reference count B+tree from a freshly
+populated filesystem.  One directory has been reflinked:
+
+----
+xfs_db> path -m /realtime/0.refcount
+xfs_db> p
+core.magic = 0x494e
+core.mode = 0100000
+core.version = 3
+core.format = 6 (rtrefcbt)
+core.nlinkv2 = 1
+...
+v3.inumber = 134
+v3.uuid = 9ca9a7ed-ed89-4dff-b3c5-47fe73882ea2
+v3.reflink = 0
+v3.cowextsz = 0
+v3.dax = 0
+v3.bigtime = 1
+v3.metadata = 1
+u3.rtrefcbt.level = 0
+u3.rtrefcbt.numrecs = 12
+u3.rtrefcbt.recs[1-12] = [startblock,blockcount,refcount,cowflag] 
+1:[5039,1,2,0] 
+2:[15117,1,2,0] 
+3:[25195,1,2,0] 
+4:[35273,1,2,0] 
+5:[45351,1,2,0] 
+6:[55429,1,2,0] 
+7:[65507,1,2,0] 
+8:[75585,1,2,0] 
+9:[85663,1,2,0] 
+10:[95741,1,2,0] 
+11:[105819,1,2,0] 
+12:[2569890,1,2,0]
+----
+
+Observe that we are storing the reference count records in the inode root.
+This indicates that realtime blocks 1,308,565-1,308,598 are shared.  Let's
+use the realtime reverse mapping information to find which files are sharing
+these blocks:
+
+----
+xfs_db> fsmap -r 1308565
+0: -1/1308565 len 33 owner 25169187 offset 0 bmbt 0 attrfork 0 extflag 0
+1: -1/1308565 len 33 owner 25169188 offset 0 bmbt 0 attrfork 0 extflag 0
+...
+----
+
+It looks as though inodes 25,169,187 and 25,169,188 share these 33 blocks.
+Let us confirm this by navigating to those inodes and dumping the data fork
+mappings:
+
+----
+xfs_db> inode 25169187
+xfs_db> bmap
+data offset 0 startblock 1308565 (1/259989) count 33 flag 0
+xfs_db> inode 25169188
+xfs_db> bmap
+data offset 0 startblock 1308565 (1/259989) count 33 flag 0
+----
