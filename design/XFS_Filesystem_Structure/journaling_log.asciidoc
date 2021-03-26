@@ -352,8 +352,9 @@ typedef struct xfs_efi_log_format {
 ----
 
 *efi_type*::
-The signature of an EFI operation, 0x1236.  This value is in host-endian order,
-not big-endian like the rest of XFS.
+The signature of an EFI operation, 0x1236.  For a realtime extent, this
+value will be 0x124a.  This value is in host-endian order, not big-endian like
+the rest of XFS.
 
 *efi_size*::
 Size of this log item.  Should be 1.
@@ -390,8 +391,9 @@ typedef struct xfs_efd_log_format {
 ----
 
 *efd_type*::
-The signature of an EFD operation, 0x1237.  This value is in host-endian order,
-not big-endian like the rest of XFS.
+The signature of an EFD operation, 0x1237.  For a realtime EFD, this value will
+be 0x124b.  This value is in host-endian order, not big-endian like the rest of
+XFS.
 
 *efd_size*::
 Size of this log item.  Should be 1.
@@ -478,14 +480,15 @@ struct xfs_rui_log_format {
      __uint16_t                rui_type;
      __uint16_t                rui_size;
      __uint32_t                rui_nextents;
-     __uint64_t                rui_id;	
+     __uint64_t                rui_id;
      struct xfs_map_extent     rui_extents[1];
 };
 ----
 
 *rui_type*::
-The signature of an RUI operation, 0x1240.  This value is in host-endian order,
-not big-endian like the rest of XFS.
+The signature of an RUI operation, 0x1240.  For a realtime RUI, this value will
+be 0x124c.  This value is in host-endian order, not big-endian like the rest of
+XFS.
 
 *rui_size*::
 Size of this log item.  Should be 1.
@@ -519,8 +522,9 @@ struct xfs_rud_log_format {
 ----
 
 *rud_type*::
-The signature of an RUD operation, 0x1241.  This value is in host-endian order,
-not big-endian like the rest of XFS.
+The signature of an RUD operation, 0x1241.  For a realtime RUD, this value will
+be 0x124d.  This value is in host-endian order, not big-endian like the rest of
+XFS.
 
 *rud_size*::
 Size of this log item.  Should be 1.
