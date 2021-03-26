@@ -332,7 +332,10 @@ typedef struct xfs_extent_64 {
 Start block of this extent.
 
 *ext_len*::
-Length of this extent.
+Length of this extent.  If the highest bit of this field is set
+(+XFS_EFI_REALTIME_EXT+), this EFI applies to blocks on the realtime volume.
+The realtime block range must be converted to a range of realtime extents
+before further processing occurs.
 
 The ``extent freeing intent'' operation comes first; it tells the log that XFS
 wants to free some extents.  This record is crucial for correct log recovery
@@ -464,6 +467,8 @@ reverse mapping operation we want.  The upper three bytes are flag bits.
 | +XFS_RMAP_EXTENT_ATTR_FORK+	| Extent is for the attribute fork.
 | +XFS_RMAP_EXTENT_BMBT_BLOCK+	| Extent is for a block mapping btree block.
 | +XFS_RMAP_EXTENT_UNWRITTEN+	| Extent is unwritten.
+| +XFS_RMAP_EXTENT_REALTIME+	| Extent describes a range of blocks on the
+realtime volume.
 |=====
 
 The ``rmap update intent'' operation comes first; it tells the log that XFS
@@ -478,7 +483,7 @@ struct xfs_rui_log_format {
      __uint16_t                rui_type;
      __uint16_t                rui_size;
      __uint32_t                rui_nextents;
-     __uint64_t                rui_id;	
+     __uint64_t                rui_id;
      struct xfs_map_extent     rui_extents[1];
 };
 ----
