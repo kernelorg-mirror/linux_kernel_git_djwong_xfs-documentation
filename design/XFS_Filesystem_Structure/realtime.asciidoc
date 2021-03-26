@@ -53,7 +53,9 @@ files since the space is preallocated and metadata maintenance is minimal.
 To reduce metadata contention for space allocation and remapping activities
 being applied to realtime files, the realtime volume can be split into
 allocation groups, just like the data volume.  The free space information is
-still contained in a single file that applies to the entire volume.
+still contained in a single file that applies to the entire volume.  This
+sharding enables code reuse between the data and realtime reverse mapping
+indexes and supports parallelism of reverse mapping and online fsck activities.
 
 Each realtime allocation group can contain up to (2^31^ - 1) filesystem blocks,
 regardless of the underlying realtime extent size.
@@ -63,6 +65,7 @@ Each realtime group has the following characteristics:
          * A super block describing overall filesystem info
          * Free space bitmap
          * Summary of free space
+         * Reverse space mapping
 
 Each of these structures are expanded upon in the following sections.
 
