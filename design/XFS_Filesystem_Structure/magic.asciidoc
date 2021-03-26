@@ -71,6 +71,8 @@ are not aligned to blocks.
 | +XFS_LI_CUD+			| 0x1243        |       | xref:CUD_Log_Item[Reference Count Update Done]
 | +XFS_LI_BUI+			| 0x1244        |       | xref:BUI_Log_Item[File Block Mapping Update Intent]
 | +XFS_LI_BUD+			| 0x1245        |       | xref:BUD_Log_Item[File Block Mapping Update Done]
+| +XFS_LI_SXI+			| 0x1246        |       | xref:SXI_Log_Item[File Extent Swap Intent]
+| +XFS_LI_SXD+			| 0x1247        |       | xref:SXD_Log_Item[File Extent Swap Done]
 |=====
 
 = Theoretical Limits
