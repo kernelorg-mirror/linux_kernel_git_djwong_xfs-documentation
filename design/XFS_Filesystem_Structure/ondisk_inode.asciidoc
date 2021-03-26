@@ -204,6 +204,7 @@ enum xfs_metafile_type {
      XFS_METAFILE_PRJQUOTA,
      XFS_METAFILE_RTBITMAP,
      XFS_METAFILE_RTSUMMARY,
+     XFS_METAFILE_RTRMAP,
 };
 ----
 
