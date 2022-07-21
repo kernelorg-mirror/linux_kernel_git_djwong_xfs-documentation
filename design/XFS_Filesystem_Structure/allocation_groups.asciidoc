@@ -1077,7 +1077,7 @@ And a 2-level inode B+tree:
 image::images/20b.png[]
 
 
-==== xfs_db AGI Example
+=== xfs_db AGI Example
 
 This is an AGI of a freshly populated filesystem:
 
@@ -1206,7 +1206,7 @@ Number of free inodes in this chunk.
 A 64 element bitmap showing which inodes in this chunk are not available for
 allocation.
 
-==== xfs_db Sparse Inode AGI Example
+=== xfs_db Sparse Inode AGI Example
 
 This example derives from an AG that has been deliberately fragmented.  The
 inode B+tree:
