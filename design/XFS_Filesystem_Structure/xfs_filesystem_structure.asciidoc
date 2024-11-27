@@ -6,8 +6,8 @@
 // and we really need an area to set up various docbook sections like copyright
 // and legal notice sections.
 //
-XFS Filesystem Disk Structures
-==============================
+XFS Algorithms & Data Structures
+================================
 :doctype: book
 :docinfo1:
 
@@ -46,7 +46,9 @@ log items which are formatted in host order.
 
 include::overview.asciidoc[]
 
-include::metadata_integrity.asciidoc[]
+include::self_describing_metadata.asciidoc[]
+
+include::delayed_logging.asciidoc[]
 
 include::reflink.asciidoc[]
 
@@ -70,6 +72,8 @@ include::btrees.asciidoc[]
 
 include::dabtrees.asciidoc[]
 
+include::timestamps.asciidoc[]
+
 include::allocation_groups.asciidoc[]
 
 include::rmapbt.asciidoc[]
@@ -79,6 +83,10 @@ include::refcountbt.asciidoc[]
 include::journaling_log.asciidoc[]
 
 include::internal_inodes.asciidoc[]
+
+include::realtime.asciidoc[]
+
+include::fs_properties.asciidoc[]
 
 :leveloffset: 0
 
