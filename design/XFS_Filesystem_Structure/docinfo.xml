@@ -249,4 +249,20 @@
 			</simplelist>
 		</revdescription>
 	</revision>
+	<revision>
+		<revnumber>3.14159265358</revnumber>
+		<date>April 2025</date>
+		<author>
+			<firstname>Darrick</firstname>
+			<surname>Wong</surname>
+			<email>djwong@kernel.org</email>
+		</author>
+		<revdescription>
+			<simplelist>
+				<member>realtime rmap</member>
+				<member>realtime refcount</member>
+				<member>zoned device support</member>
+			</simplelist>
+		</revdescription>
+	</revision>
 </revhistory>
